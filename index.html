@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bare N' Glow | Official Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans min-h-screen flex flex-col relative">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <div class="cursor-pointer" onclick="showPage('home')">
+                <span class="text-2xl font-serif text-[#ffa6b6] font-bold tracking-widest">BARE N' GLOW</span>
+            </div>
+            <div class="flex items-center space-x-6 relative group">
+                <button onclick="showPage('catalog')" class="text-gray-500 hover:text-[#ffa6b6] transition font-serif tracking-widest text-sm uppercase">Shop</button>
+                
+                <button onclick="showPage('admin')" class="text-gray-500 hover:text-[#ffa6b6] transition"><i class="far fa-user text-xl"></i></button>
+                <div class="absolute right-0 top-6 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden group-hover:block border border-gray-100">
+                    <a href="#" id="menuLogin" onclick="showPage('login')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-pink-50">Admin Login</a>
+                    <a href="#" id="menuAdmin" onclick="showPage('admin')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-pink-50 hidden">Dashboard Admin</a>
+                    <a href="#" id="menuLogout" onclick="logout()" class="block px-4 py-2 text-sm text-red-500 hover:bg-red-50 hidden">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full">
+
+        <div id="pageHome" class="fade-in block w-full">
+            <div class="relative w-full overflow-hidden bg-white">
+                <div id="sliderTrack" class="flex transition-transform duration-1000 ease-in-out" style="transform: translateX(0%);">
+                    <div class="w-full flex-shrink-0 flex justify-center items-center">
+                        <img src="./banner-sopi.png" class="w-full h-auto max-h-[85vh] object-contain">
+                    </div>
+                    <div class="w-full flex-shrink-0 flex justify-center items-center">
+                        <img src="./banner2.png" class="w-full h-auto max-h-[85vh] object-contain">
+                    </div>
+                    <div class="w-full flex-shrink-0 flex justify-center items-center">
+                        <img src="./banner3.png" class="w-full h-auto max-h-[85vh] object-contain">
+                    </div>
+                </div>
+                <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2" id="sliderDots">
+                    <button class="w-6 h-2 rounded-full transition-all bg-[#ffa6b6]" onclick="goToSlide(0)"></button>
+                    <button class="w-2 h-2 rounded-full transition-all bg-gray-300" onclick="goToSlide(1)"></button>
+                    <button class="w-2 h-2 rounded-full transition-all bg-gray-300" onclick="goToSlide(2)"></button>
+                </div>
+            </div>
+
+            <div class="max-w-[1400px] mx-auto px-4 mt-24 text-center">
+                <h2 class="text-2xl md:text-3xl font-serif text-gray-800 tracking-[0.3em] uppercase mb-16">Most Wanted</h2>
+                <div id="productGrid" class="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-5">
+                    </div>
+                <button onclick="showPage('catalog')" class="mt-12 bg-white border border-pink-200 text-gray-800 text-[10px] tracking-[0.3em] uppercase px-14 py-4 hover:bg-[#ffa6b6] hover:text-white transition-all shadow-sm">Explore All</button>
+            </div>
+
+            <div class="bg-white py-24 px-6">
+                <div class="max-w-7xl mx-auto text-center">
+                    <h3 class="text-xl md:text-2xl font-serif text-gray-800 tracking-[0.2em] mb-2 uppercase">“B+N+G”</h3>
+                    <h2 class="text-3xl md:text-4xl font-serif text-gray-800 tracking-[0.1em] mb-16 uppercase italic">Clean Philosophy</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 px-4">
+                        <div class="bg-white p-10 rounded-tr-[80px] rounded-bl-[80px] shadow-sm border border-pink-50 flex flex-col items-center group hover:shadow-md transition-shadow">
+                            <div class="text-4xl mb-6 grayscale group-hover:grayscale-0 transition-all">🐰</div>
+                            <h4 class="text-lg font-serif text-gray-800 mb-4 tracking-wider"><span class="text-[#ffa6b6] font-bold">B</span>are Essentials</h4>
+                            <p class="text-[11px] text-gray-500 leading-relaxed text-center font-medium opacity-80">We are committed to the Clean Beauty philosophy and have created a list of 2000 banned risk & cruelty-free ingredients.</p>
+                        </div>
+                        <div class="bg-white p-10 shadow-sm border border-pink-50 flex flex-col items-center group hover:shadow-md transition-shadow">
+                            <div class="text-4xl mb-6 grayscale group-hover:grayscale-0 transition-all">🌿</div>
+                            <h4 class="text-lg font-serif text-gray-800 mb-4 tracking-wider"><span class="text-[#ffa6b6] font-bold">N</span>ature Inspired</h4>
+                            <p class="text-[11px] text-gray-500 leading-relaxed text-center font-medium opacity-80">We are dedicated to exploring nature-derived vegan ingredients, which is effective on skin and gentle to the earth.</p>
+                        </div>
+                        <div class="bg-white p-10 rounded-tl-[80px] rounded-br-[80px] shadow-sm border border-pink-50 flex flex-col items-center group hover:shadow-md transition-shadow">
+                            <div class="text-4xl mb-6 grayscale group-hover:grayscale-0 transition-all">💖</div>
+                            <h4 class="text-lg font-serif text-gray-800 mb-4 tracking-wider"><span class="text-[#ffa6b6] font-bold">G</span>low Moments</h4>
+                            <p class="text-[11px] text-gray-500 leading-relaxed text-center font-medium opacity-80">Beauty is when you feel glow with yourself from the inside out. We offer moments of sensorial experiences.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pageCatalog" class="fade-in hidden max-w-[1400px] mx-auto mt-16 px-4 mb-24">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-serif text-gray-800 tracking-[0.2em] uppercase mb-4">All Collection</h2>
+                <p class="text-xs text-gray-400 tracking-widest uppercase">Temukan pesona kecantikanmu di sini</p>
+            </div>
+            <div id="catalogGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                </div>
+        </div>
+
+        <div id="pageLogin" class="fade-in hidden max-w-md mx-auto mt-20 p-6">
+            <div class="bg-white p-10 rounded-3xl shadow-xl border border-pink-100 text-center">
+                <h2 class="text-2xl font-serif text-gray-800 tracking-widest mb-2">Admin Portal</h2>
+                <p class="text-xs text-gray-400 mb-8 tracking-wider">RESTRICTED AREA</p>
+                <input type="text" id="loginUser" placeholder="Username" class="w-full border-b border-gray-300 p-3 mb-6 focus:outline-none focus:border-[#ffa6b6] text-sm">
+                <input type="password" id="loginPass" placeholder="Password" class="w-full border-b border-gray-300 p-3 mb-8 focus:outline-none focus:border-[#ffa6b6] text-sm">
+                
+                <button onclick="handleLogin()" class="w-full bg-[#ffa6b6] text-white py-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-pink-400 transition rounded-sm mb-3">Masuk</button>
+                <button onclick="handleRegister()" class="w-full bg-gray-100 text-gray-500 py-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-gray-200 transition rounded-sm">Buat Akun Baru</button>
+            </div>
+        </div>
+
+        <div id="pageAdmin" class="fade-in hidden max-w-[1200px] mx-auto mt-10 p-6">
+            <div class="flex justify-between items-end mb-10 border-b pb-4">
+                <h2 class="text-3xl font-serif text-gray-800 tracking-wider">Dashboard Admin</h2>
+                <button onclick="logout()" class="text-xs text-red-500 tracking-widest uppercase hover:underline">Logout</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                <div class="bg-[#fff8f9] p-8 rounded-2xl h-fit">
+                    <h3 class="font-serif text-lg tracking-widest mb-6">Tambah Katalog</h3>
+                    <input type="text" id="pName" placeholder="Nama Produk" class="w-full border-b border-gray-300 bg-transparent p-2 mb-4 text-sm focus:outline-none focus:border-[#ffa6b6]">
+                    <input type="number" id="pPrice" placeholder="Harga (Misal: 150000)" class="w-full border-b border-gray-300 bg-transparent p-2 mb-4 text-sm focus:outline-none focus:border-[#ffa6b6]">
+                    <input type="text" id="pDesc" placeholder="Deskripsi Singkat" class="w-full border-b border-gray-300 bg-transparent p-2 mb-4 text-sm focus:outline-none focus:border-[#ffa6b6]">
+                    <input type="text" id="pImg" placeholder="Link Gambar Produk" class="w-full border-b border-gray-300 bg-transparent p-2 mb-6 text-sm focus:outline-none focus:border-[#ffa6b6]">
+                    <button onclick="saveProduct()" class="w-full bg-gray-800 text-white py-3 text-xs font-bold tracking-widest uppercase hover:bg-black transition rounded-sm">Simpan Produk</button>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <table class="w-full text-left">
+                        <thead class="border-b-2 border-gray-800">
+                            <tr>
+                                <th class="py-4 text-xs tracking-widest uppercase text-gray-500">Produk</th>
+                                <th class="py-4 text-xs tracking-widest uppercase text-gray-500">Harga</th>
+                                <th class="py-4 text-right text-xs tracking-widest uppercase text-gray-500">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody" class="divide-y divide-gray-100">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="editModal" class="fixed inset-0 bg-black/50 z-[60] hidden flex items-center justify-center fade-in">
+        <div class="bg-white p-8 rounded-2xl w-[90%] max-w-md shadow-2xl">
+            <h3 class="font-serif text-xl tracking-widest mb-6 text-center">Edit Produk</h3>
+            <input type="hidden" id="editId">
+            <input type="text" id="editName" placeholder="Nama Produk" class="w-full border-b border-gray-300 p-2 mb-4 text-sm focus:outline-none focus:border-[#ffa6b6]">
+            <input type="number" id="editPrice" placeholder="Harga" class="w-full border-b border-gray-300 p-2 mb-4 text-sm focus:outline-none focus:border-[#ffa6b6]">
+            <input type="text" id="editDesc" placeholder="Deskripsi Singkat" class="w-full border-b border-gray-300 p-2 mb-4 text-sm focus:outline-none focus:border-[#ffa6b6]">
+            <input type="text" id="editImg" placeholder="Link Gambar" class="w-full border-b border-gray-300 p-2 mb-8 text-sm focus:outline-none focus:border-[#ffa6b6]">
+            
+            <div class="flex gap-4">
+                <button onclick="closeEditModal()" class="w-1/2 border border-gray-300 text-gray-600 py-3 text-xs font-bold tracking-widest uppercase hover:bg-gray-50 rounded-sm">Batal</button>
+                <button onclick="submitEditProduct()" class="w-1/2 bg-[#ffa6b6] text-white py-3 text-xs font-bold tracking-widest uppercase hover:bg-pink-400 rounded-sm">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-50 py-10 mt-20 text-center">
+        <p class="text-xs text-gray-400 tracking-widest">© 2026 BARE N' GLOW. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        const API_URL = 'http://localhost:3001/api';
+        let allProducts = [];
+
+        let currentSlide = 0;
+        const totalSlides = 3; 
+        function goToSlide(index) {
+            currentSlide = index;
+            document.getElementById('sliderTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
+            const dots = document.getElementById('sliderDots').children;
+            for(let i=0; i<dots.length; i++) {
+                dots[i].className = i === currentSlide ? "w-6 h-2 rounded-full transition-all bg-[#ffa6b6]" : "w-2 h-2 rounded-full transition-all bg-gray-300";
+            }
+        }
+        setInterval(() => { goToSlide((currentSlide + 1) % totalSlides); }, 4000);
+
+        function showPage(pageId) {
+            document.getElementById('pageHome').classList.add('hidden');
+            document.getElementById('pageCatalog').classList.add('hidden');
+            document.getElementById('pageLogin').classList.add('hidden');
+            document.getElementById('pageAdmin').classList.add('hidden');
+            
+            if(pageId === 'admin' && !localStorage.getItem('token')) {
+                return document.getElementById('pageLogin').classList.remove('hidden');
+            }
+            document.getElementById('page' + pageId.charAt(0).toUpperCase() + pageId.slice(1)).classList.remove('hidden');
+            if(pageId === 'home' || pageId === 'catalog') loadProducts();
+            window.scrollTo(0, 0); 
+        }
+
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            if(token) {
+                document.getElementById('menuLogin').classList.add('hidden');
+                document.getElementById('menuAdmin').classList.remove('hidden');
+                document.getElementById('menuLogout').classList.remove('hidden');
+            } else {
+                document.getElementById('menuLogin').classList.remove('hidden');
+                document.getElementById('menuAdmin').classList.add('hidden');
+                document.getElementById('menuLogout').classList.add('hidden');
+            }
+        }
+
+        async function handleRegister() {
+            const username = document.getElementById('loginUser').value;
+            const password = document.getElementById('loginPass').value;
+            if(!username || !password) return alert("Isi Username dan Password dulu ya!");
+
+            try {
+                const res = await fetch(API_URL + '/register', {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username, password})
+                });
+                const data = await res.json();
+                alert(data.message);
+            } catch(e) { alert("Server backend belum menyala!"); }
+        }
+
+        async function handleLogin() {
+            const username = document.getElementById('loginUser').value;
+            const password = document.getElementById('loginPass').value;
+            try {
+                const res = await fetch(API_URL + '/login', {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username, password})
+                });
+                const data = await res.json();
+                if(res.ok) {
+                    localStorage.setItem('token', data.token);
+                    checkAuth();
+                    showPage('admin');
+                } else alert(data.message);
+            } catch(e) { alert("Server backend belum menyala!"); }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            checkAuth();
+            showPage('home');
+        }
+
+        async function loadProducts() {
+            try {
+                const res = await fetch(API_URL + '/products');
+                allProducts = await res.json();
+                
+                // Render Most Wanted
+                const gridHome = document.getElementById('productGrid');
+                gridHome.innerHTML = '';
+                allProducts.slice(0, 5).forEach(p => {
+                    gridHome.innerHTML += `
+                        <div class="group cursor-pointer flex flex-col items-center">
+                            <div class="bg-[#fff8f9] w-full aspect-[4/5] overflow-hidden flex justify-center items-center mb-4 rounded-sm border border-pink-50">
+                                <img src="${p.image_url || 'https://via.placeholder.com/300?text=Kosmetik'}" class="object-cover h-full w-full group-hover:scale-110 transition-transform duration-700 ease-in-out"/>
+                            </div>
+                            <h3 class="text-[9px] font-bold text-gray-700 tracking-[0.15em] uppercase mb-1 text-center px-1">${p.name}</h3>
+                            <p class="text-[#ffa6b6] text-[10px] font-bold">Rp ${Number(p.price).toLocaleString('id-ID')}</p>
+                            <p class="text-gray-400 text-[8px] italic px-2 line-clamp-1 mt-1 text-center">${p.description || ''}</p>
+                        </div>
+                    `;
+                });
+
+                // Render Semua Produk (Shop)
+                const gridCatalog = document.getElementById('catalogGrid');
+                gridCatalog.innerHTML = '';
+                allProducts.forEach(p => {
+                    gridCatalog.innerHTML += `
+                        <div class="group cursor-pointer flex flex-col items-center">
+                            <div class="bg-gray-50 w-full aspect-[4/5] overflow-hidden flex justify-center items-center mb-4 rounded-sm border border-gray-100">
+                                <img src="${p.image_url || 'https://via.placeholder.com/300?text=Kosmetik'}" class="object-cover h-full w-full group-hover:scale-110 transition-transform duration-700 ease-in-out"/>
+                            </div>
+                            <h3 class="text-[9px] font-bold text-gray-700 tracking-[0.15em] uppercase mb-1 text-center px-1">${p.name}</h3>
+                            <p class="text-[#ffa6b6] text-[10px] font-bold">Rp ${Number(p.price).toLocaleString('id-ID')}</p>
+                            <p class="text-gray-400 text-[8px] italic px-2 line-clamp-1 mt-1 text-center">${p.description || ''}</p>
+                        </div>
+                    `;
+                });
+
+                // Render Tabel Admin dengan Tombol Edit
+                const tbody = document.getElementById('adminTableBody');
+                tbody.innerHTML = '';
+                allProducts.forEach(p => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td class="py-4">
+                                <div class="flex items-center gap-4">
+                                    <img src="${p.image_url || 'https://via.placeholder.com/50'}" class="w-12 h-12 rounded object-cover">
+                                    <span class="font-serif text-gray-800">${p.name}</span>
+                                </div>
+                            </td>
+                            <td class="py-4 text-sm font-semibold text-gray-600">Rp ${Number(p.price).toLocaleString('id-ID')}</td>
+                            <td class="py-4 text-right space-x-3">
+                                <button onclick="openEditModal(${p.id})" class="text-[10px] tracking-widest uppercase text-blue-500 hover:text-blue-700 font-bold">Edit</button>
+                                <button onclick="deleteProduct(${p.id})" class="text-[10px] tracking-widest uppercase text-red-500 hover:text-red-700 font-bold">Hapus</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } catch (e) {
+                console.log("Menunggu backend menyala...");
+            }
+        }
+
+        async function saveProduct() {
+            const data = {
+                name: document.getElementById('pName').value,
+                price: document.getElementById('pPrice').value,
+                description: document.getElementById('pDesc').value,
+                image_url: document.getElementById('pImg').value
+            };
+            await fetch(API_URL + '/products', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + localStorage.getItem('token') },
+                body: JSON.stringify(data)
+            });
+            
+            document.getElementById('pName').value = '';
+            document.getElementById('pPrice').value = '';
+            document.getElementById('pDesc').value = '';
+            document.getElementById('pImg').value = '';
+            loadProducts();
+            alert("Berhasil ditambahkan!");
+        }
+
+        // FUNGSI EDIT
+        function openEditModal(id) {
+            const product = allProducts.find(p => p.id === id);
+            document.getElementById('editId').value = product.id;
+            document.getElementById('editName').value = product.name;
+            document.getElementById('editPrice').value = product.price;
+            document.getElementById('editDesc').value = product.description || '';
+            document.getElementById('editImg').value = product.image_url;
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+
+        function closeEditModal() { document.getElementById('editModal').classList.add('hidden'); }
+
+        async function submitEditProduct() {
+            const id = document.getElementById('editId').value;
+            const data = {
+                name: document.getElementById('editName').value,
+                price: document.getElementById('editPrice').value,
+                description: document.getElementById('editDesc').value,
+                image_url: document.getElementById('editImg').value
+            };
+            await fetch(API_URL + '/products/' + id, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + localStorage.getItem('token') },
+                body: JSON.stringify(data)
+            });
+            closeEditModal();
+            loadProducts();
+            alert("Produk berhasil diupdate!");
+        }
+
+        async function deleteProduct(id) {
+            if(confirm("Hapus produk ini dari katalog?")) {
+                await fetch(API_URL + '/products/' + id, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+                });
+                loadProducts();
+            }
+        }
+
+        checkAuth();
+        showPage('home');
+    </script>
+</body>
+</html>
