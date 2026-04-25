@@ -78,9 +78,30 @@ app.post('/api/logout', (req, res) => {
 
 // --- API CRUD ---
 app.get('/api/products', (req, res) => {
-    db.query('SELECT * FROM products ORDER BY id DESC', (err, results) => {
-        res.json(results);
-    });
+    const dummyProducts = [
+        {
+            id: 11,
+            name: "Cover Cushion",
+            price: "167000.00",
+            description: "Premium Coverage",
+            image_url: "https://i.pinimg.com/736x/80/c0/ce/80c0ce089597a33069c9298d5d0e95e2.jpg"
+        },
+        {
+            id: 9,
+            name: "Concealer",
+            price: "65000.00",
+            description: "Blurring imperfection",
+            image_url: "https://i.pinimg.com/736x/21/45/61/214561dc0f3e708d5d8af71f828687d5.jpg"
+        },
+        {
+            id: 7,
+            name: "BNB Moist Tint",
+            price: "68000.00",
+            description: "Blurry and moist Tint for your Lips",
+            image_url: "https://i.pinimg.com/1200x/48/d4/86/48d486801897439dd2565f198499c7e1.jpg"
+        }
+    ];
+    res.json(dummyProducts);
 });
 
 app.post('/api/products', verifyToken, (req, res) => {
@@ -118,3 +139,5 @@ app.delete('/api/products/:id', verifyToken, (req, res) => {
 app.listen(3001, () => {
     console.log("Server Bare N' Glow Aktif di Port 3001");
 });
+
+module.exports = app;
